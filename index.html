@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有營唔係罪 | 植萃輕盈果茶系列 — 香港健康手搖茶飲</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter 提升繁體中文易讀性 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- 自訂健康手搖茶飲品牌配色與字體設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            forest: '#1B4332',     // 森林綠（品牌主深色）
+                            sage: '#40916C',       // 鼠尾草綠（品牌主色）
+                            cream: '#FAF8F5',      // 溫潤茶湯米白（主背景）
+                            amber: '#E9C46A',      // 蜂蜜琥珀點綴
+                            amberDark: '#D4AC4A',
+                            mist: '#EFF5F0',       // 淡茶霧綠（次區塊背景）
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-cream text-stone-800 antialiased selection:bg-brand-amber selection:text-brand-forest overflow-x-hidden">
+
+    <!-- 1. 導覽列 (Header Navigation) -->
+    <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- 品牌標誌 -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-full bg-brand-forest text-brand-amber flex items-center justify-center font-black text-lg shadow-sm group-hover:scale-105 transition">茶</span>
+                <span class="text-xl font-black tracking-tight text-brand-forest">有營唔係罪</span>
+            </a>
+            <!-- 桌面版導覽連結 -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="#intro" class="hover:text-brand-sage transition">產品介紹</a>
+                <a href="#features" class="hover:text-brand-sage transition">三大特點</a>
+                <a href="#pricing" class="hover:text-brand-sage transition">價錢方案</a>
+                <a href="#gallery" class="hover:text-brand-sage transition">宣傳圖</a>
+                <a href="#video" class="hover:text-brand-sage transition">品牌短片</a>
+            </nav>
+            <!-- 行動按鈕 -->
+            <a href="#pricing" class="bg-brand-sage hover:bg-brand-forest text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-sm transition active:scale-95">
+                立即預訂
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 1. 頁首主視覺區塊 (Hero Section) -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-brand-mist via-brand-cream to-[#E6EFE9] py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                <!-- 左側品牌文案 -->
+                <div class="text-center lg:text-left space-y-6">
+                    <span class="inline-block bg-brand-sage/15 text-brand-forest text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full border border-brand-sage/20">
+                        🍃 0 精製糖・低於 120 kcal・高纖配料
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-forest leading-tight tracking-tight">
+                        有營唔係罪
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl text-brand-sage mt-3 font-bold leading-snug">
+                            飲得開心，無罪惡感！<br class="hidden sm:inline">真正低卡天然的香港健康手搖茶飲。
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        「植萃輕盈果茶系列」嚴選台灣高山原葉茶底，配搭新鮮冷壓果汁、低升糖天然代糖及植物奶，保留豐富茶多酚與維他命，打破「手搖飲品一定唔健康」的迷思。
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pricing" class="w-full sm:w-auto bg-brand-forest hover:bg-brand-sage text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-brand-forest/20 transition transform hover:-translate-y-0.5 text-center">
+                            探索價錢方案
+                        </a>
+                        <a href="#video" class="w-full sm:w-auto bg-white hover:bg-stone-50 text-brand-forest border border-stone-200 font-bold px-8 py-4 rounded-full shadow-sm transition text-center">
+                            觀看品牌短片
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側主視覺圖 -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-full">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1556679344-c7306c1976bc?auto=format&fit=crop&w=1000&q=80"
+                             alt="有營唔係罪 植萃輕盈果茶系列"
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x600/1B4332/E9C46A?text=有營唔係罪+健康手搖飲'">
+                    </div>
+                    <!-- 浮動數據標籤 -->
+                    <div class="absolute -bottom-4 left-2 sm:bottom-6 sm:-left-6 bg-white rounded-2xl p-3.5 sm:p-4 shadow-xl border border-stone-100 flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-amber/30 text-brand-forest flex items-center justify-center text-xl">✨</div>
+                        <div>
+                            <p class="text-xs text-stone-500 font-medium">每杯熱量低於</p>
+                            <p class="text-lg sm:text-xl font-black text-brand-forest">120 kcal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 產品介紹與主要銷售對象 (Product Introduction & Target Audience) -->
+        <section id="intro" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <p class="text-brand-sage font-bold text-sm tracking-widest uppercase mb-2">SIGNATURE SERIES</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-forest mb-4">
+                    植萃輕盈果茶系列
+                </h2>
+                <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+                    專為香港都市人打造的零負擔手搖飲品。嚴選台灣高山原葉茶底，配搭新鮮冷壓果汁、低升糖天然代糖及植物奶，保留豐富茶多酚與維他命，打破「手搖飲品一定唔健康」的迷思。
+                </p>
+            </div>
+
+            <!-- 三款主打口味 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-2xl mb-4">🍊</div>
+                    <h3 class="text-xl font-bold text-brand-forest mb-2">西柚四季春</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        鮮榨紅肉西柚果粒配搭清香台灣四季春茶底，酸甜清爽零苦澀，維他命 C 滿分，午後解膩首選。
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-brand-sage flex items-center justify-center text-2xl mb-4">🍵</div>
+                    <h3 class="text-xl font-bold text-brand-forest mb-2">燕麥抹茶拿鐵</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        日本宇治抹茶現刷融合絲滑無糖燕麥奶，乳糖不耐症人士都能安心享用，入口濃郁回甘無負擔。
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">🍋</div>
+                    <h3 class="text-xl font-bold text-brand-forest mb-2">蜂蜜檸檬奇亞籽烏龍</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        冷萃高山烏龍配新鮮檸檬汁與天然羅漢果蜂蜜風味，加入爽口奇亞籽，增加飽足感又助消化。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 主要銷售對象 -->
+            <div class="bg-brand-mist rounded-3xl p-6 sm:p-10 border border-brand-sage/15">
+                <h3 class="text-xl sm:text-2xl font-black text-brand-forest text-center mb-8">
+                    🎯 專為呢三類香港人而設
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
+                        <div class="text-3xl mb-3">💼</div>
+                        <h4 class="text-lg font-bold text-brand-forest mb-2">注重健康與體態的上班族</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            下午茶想提神又怕飲糖水致肥？一杯低卡原葉果茶幫你趕走飯氣攻心，保持輕盈狀態。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
+                        <div class="text-3xl mb-3">🏋️‍♀️</div>
+                        <h4 class="text-lg font-bold text-brand-forest mb-2">健身愛好者</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            嚴格控糖控卡？每杯低於 120 kcal、0 精製糖配高纖配料，訓練前後都可以放心獎勵自己。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
+                        <div class="text-3xl mb-3">🧋</div>
+                        <h4 class="text-lg font-bold text-brand-forest mb-2">想減糖的年輕人</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            戒唔掉手搖飲品的咀嚼感？寒天晶球與奇亞籽配搭天然果香，好飲過傳統高糖珍珠奶茶！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 產品特點區塊 (Three Core Features) -->
+        <section id="features" class="py-16 sm:py-20 bg-white border-y border-stone-200/70 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-brand-sage font-bold text-sm tracking-widest uppercase mb-2">CORE FEATURES</p>
+                    <h2 class="text-3xl sm:text-4xl font-black text-brand-forest">三大產品特點</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- 特點一 -->
+                    <div class="bg-brand-cream rounded-3xl p-8 border border-stone-100 hover:-translate-y-1 hover:shadow-md transition duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-amber/30 text-brand-forest flex items-center justify-center text-3xl mb-6">
+                            🚫
+                        </div>
+                        <h3 class="text-xl font-black text-brand-forest mb-3">天然零負擔</h3>
+                        <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                            <strong class="text-brand-forest">0 精製糖、低卡路里（每杯低於 120 kcal）</strong>，採用天然羅漢果糖及新鮮水果自然清甜，告別罪惡感與血糖飆升。
+                        </p>
+                    </div>
+
+                    <!-- 特點二 -->
+                    <div class="bg-brand-cream rounded-3xl p-8 border border-stone-100 hover:-translate-y-1 hover:shadow-md transition duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-sage/15 text-brand-sage flex items-center justify-center text-3xl mb-6">
+                            🍃
+                        </div>
+                        <h3 class="text-xl font-black text-brand-forest mb-3">原葉現萃茶底</h3>
+                        <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                            每日新鮮冷萃<strong class="text-brand-forest">高山烏龍、四季春與日本宇治抹茶</strong>，茶香甘醇，絕無茶精及人工香精。
+                        </p>
+                    </div>
+
+                    <!-- 特點三 -->
+                    <div class="bg-brand-cream rounded-3xl p-8 border border-stone-100 hover:-translate-y-1 hover:shadow-md transition duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-forest/10 text-brand-forest flex items-center justify-center text-3xl mb-6">
+                            🥣
+                        </div>
+                        <h3 class="text-xl font-black text-brand-forest mb-3">豐富機能配料</h3>
+                        <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                            提供<strong class="text-brand-forest">寒天晶球、奇亞籽、蘆薈粒及燕麥奶</strong>等高纖低卡配料，滿足咀嚼感同時補充膳食纖維。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 價錢方案區塊 (Pricing Section) -->
+        <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-brand-sage font-bold text-sm tracking-widest uppercase mb-2">PRICING PLANS</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-forest mb-3">透明實惠價錢方案</h2>
+                <p class="text-stone-600">用親民價錢，享受每一杯健康又好飲嘅手搖茶飲。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                <!-- 方案一：單杯嚐鮮價 -->
+                <div class="bg-white rounded-3xl p-7 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-bold text-stone-600 bg-stone-100 px-3 py-1 rounded-full mb-4">首次體驗</span>
+                        <h3 class="text-xl font-bold text-brand-forest mb-2">單杯嚐鮮價</h3>
+                        <p class="text-sm text-stone-500 mb-6">任選一款經典健康手搖飲品</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-base font-bold text-stone-500">HK$</span>
+                            <span class="text-4xl font-black text-brand-forest">32</span>
+                            <span class="text-stone-500 text-sm">/ 杯</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-stone-600 mb-8">
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 任選西柚四季春、燕麥抹茶或檸檬烏龍</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 自由配搭甜度與高纖配料</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 每杯低於 120 kcal，無罪惡感</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openOrderModal('單杯嚐鮮價（HK$32 / 杯）')" class="w-full py-3.5 rounded-full border-2 border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-bold transition active:scale-95">
+                        模擬立即預訂
+                    </button>
+                </div>
+
+                <!-- 方案二：閨蜜/同事雙杯組 (推薦) -->
+                <div class="relative bg-brand-forest text-white rounded-3xl p-7 shadow-xl flex flex-col justify-between border-2 border-brand-amber transform md:-translate-y-2">
+                    <span class="absolute -top-3.5 right-6 bg-brand-amber text-brand-forest text-xs font-black px-4 py-1 rounded-full shadow-md">
+                        🔥 下午茶首選
+                    </span>
+                    <div>
+                        <span class="inline-block text-xs font-bold text-brand-amber bg-white/10 px-3 py-1 rounded-full mb-4">平均 HK$29 / 杯</span>
+                        <h3 class="text-xl font-bold mb-2">閨蜜／同事雙杯組</h3>
+                        <p class="text-sm text-emerald-100/80 mb-6">下午茶提神零負擔首選</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-base font-bold text-emerald-200">HK$</span>
+                            <span class="text-4xl font-black text-white">58</span>
+                            <span class="text-emerald-200/80 text-sm">/ 兩杯</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-emerald-50 mb-8">
+                            <li class="flex items-center gap-2"><span class="text-brand-amber font-bold">✓</span> 任選兩杯植萃輕盈果茶系列</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-amber font-bold">✓</span> 免費升級一份寒天晶球或奇亞籽</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-amber font-bold">✓</span> 與好友一齊分享健康手搖樂趣</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openOrderModal('閨蜜／同事雙杯組（HK$58 / 兩杯）')" class="w-full py-3.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-brand-forest font-black shadow-lg shadow-black/20 transition active:scale-95">
+                        模擬立即預訂
+                    </button>
+                </div>
+
+                <!-- 方案三：輕盈一週套票 -->
+                <div class="bg-white rounded-3xl p-7 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-bold text-brand-sage bg-brand-mist px-3 py-1 rounded-full mb-4">平均 HK$27 / 杯</span>
+                        <h3 class="text-xl font-bold text-brand-forest mb-2">輕盈一週套票</h3>
+                        <p class="text-sm text-stone-500 mb-6">可分次換領，最抵優惠之選</p>
+                        <div class="flex items-baseline gap-1 mb-6">
+                            <span class="text-base font-bold text-stone-500">HK$</span>
+                            <span class="text-4xl font-black text-brand-forest">135</span>
+                            <span class="text-stone-500 text-sm">/ 五杯</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-stone-600 mb-8">
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 包含五杯任選健康手搖飲品</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 附贈品牌環保飲管及保溫袋</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-sage font-bold">✓</span> 電子套票可於 30 日內分次換領</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openOrderModal('輕盈一週套票（HK$135 / 五杯）')" class="w-full py-3.5 rounded-full border-2 border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-bold transition active:scale-95">
+                        模擬立即預訂
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 宣傳圖展示區 (Canvas 互動宣傳圖 + 16:9 輔助圖庫) -->
+        <section id="gallery" class="py-16 sm:py-20 bg-brand-mist px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <p class="text-brand-sage font-bold text-sm tracking-widest uppercase mb-2">PROMOTIONAL VISUAL</p>
+                    <h2 class="text-3xl sm:text-4xl font-black text-brand-forest mb-3">品牌宣傳圖</h2>
+                    <p class="text-stone-600">清新果萃與原葉茶香的完美結合（點擊 Canvas 可激發氣泡與茶葉特效）。</p>
+                </div>
+
+                <!-- Canvas 16:9 互動宣傳海報 -->
+                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-white mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-sage"></span>
+                            <h3 class="text-sm sm:text-base font-black text-brand-forest">Canvas 互動宣傳海報 — 植萃輕盈果茶系列</h3>
+                        </div>
+                        <button
+                            id="replayCanvasBtn"
+                            type="button"
+                            class="px-4 py-1.5 rounded-full bg-brand-mist hover:bg-brand-sage hover:text-white text-brand-forest text-xs font-bold transition"
+                        >
+                            重播動畫
+                        </button>
+                    </div>
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-forest">
+                        <canvas id="promoCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                    </div>
+                </div>
+
+                <!-- 輔助雙圖展示 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <figure class="group relative rounded-3xl overflow-hidden shadow-md aspect-video bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=900&q=80"
+                             alt="台灣高山原葉茶底"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/800x450/40916C/FFFFFF?text=原葉現萃茶底'">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 text-white">
+                            <p class="font-bold text-lg">原葉現萃茶底</p>
+                            <p class="text-xs text-stone-200">每日新鮮冷萃，絕無茶精及人工香精</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="group relative rounded-3xl overflow-hidden shadow-md aspect-video bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80"
+                             alt="高纖低卡機能配料"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/800x450/1B4332/E9C46A?text=高纖機能配料'">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 text-white">
+                            <p class="font-bold text-lg">豐富機能配料</p>
+                            <p class="text-xs text-stone-200">寒天晶球、奇亞籽、蘆薈粒與燕麥奶</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 短片區塊 (Embedded YouTube Video) -->
+        <section id="video" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <p class="text-brand-sage font-bold text-sm tracking-widest uppercase mb-2">WATCH NOW</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-forest mb-3">品牌宣傳短片</h2>
+                <p class="text-stone-600">睇片感受「有營唔係罪」健康手搖茶飲嘅清爽魅力！</p>
+            </div>
+
+            <!-- 響應式 16:9 影片容器 -->
+            <div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-black mb-5">
+                <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/FFPPcqjn_V0"
+                    title="有營唔係罪 - 健康手搖飲品宣傳短片"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="text-center">
+                <a
+                    href="https://www.youtube.com/watch?v=FFPPcqjn_V0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-mist hover:bg-brand-sage hover:text-white text-brand-forest text-sm font-bold transition"
+                >
+                    在 YouTube 開啟短片
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. 頁尾 (Footer) - 非常清楚顯眼地列明課業模擬聲明 -->
+    <footer class="bg-brand-forest text-white pt-12 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto text-center space-y-5">
+            <div class="flex items-center justify-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-brand-sage text-brand-amber flex items-center justify-center font-black">茶</span>
+                <span class="text-2xl font-black tracking-tight">有營唔係罪</span>
+            </div>
+            <p class="text-emerald-100/80 text-sm">
+                飲得開心，無罪惡感！真正低卡天然的香港健康手搖茶飲。
+            </p>
+            <!-- 顯眼的課業模擬聲明 -->
+            <div class="pt-3">
+                <p class="inline-block bg-brand-amber/20 border-2 border-brand-amber text-brand-amber font-black text-sm sm:text-base px-6 py-3 rounded-full tracking-wide shadow-sm">
+                    此網頁屬課業模擬，而非真實產品
+                </p>
+            </div>
+            <p class="text-xs text-emerald-200/50 pt-4">
+                &copy; 2026 有營唔係罪（課業模擬專案）. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 課業模擬提示窗（取代原生 alert） -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-brand-sage/15 text-brand-sage flex items-center justify-center text-3xl mx-auto mb-4">
+                🧋
+            </div>
+            <h3 class="text-xl font-black text-brand-forest mb-2">課業模擬提示窗</h3>
+            <p id="orderModalText" class="text-stone-600 text-sm mb-4 leading-relaxed"></p>
+            <p class="text-xs text-brand-forest bg-brand-amber/30 py-2.5 px-3 rounded-xl font-bold mb-6">
+                此網頁屬課業模擬，而非真實產品，不會進行任何實際扣款或交易。
+            </p>
+            <button type="button" onclick="closeOrderModal()" class="w-full py-3.5 rounded-full bg-brand-forest hover:bg-brand-sage text-white font-bold transition">
+                確定
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 開啟課業模擬提示窗
+        function openOrderModal(planName) {
+            const modal = document.getElementById('orderModal');
+            const text = document.getElementById('orderModalText');
+            text.textContent = `你已選擇「${planName}」！感謝體驗我們的模擬預訂功能。`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 關閉提示窗
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Canvas 16:9 互動宣傳海報
+        (function () {
+            const canvas = document.getElementById('promoCanvas');
+            const replayBtn = document.getElementById('replayCanvasBtn');
+            const ctx = canvas.getContext('2d');
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let startTime = performance.now();
+            let particles = [];
+
+            // 建立氣泡與茶葉粒子
+            function spawnBurst(x, y, count = 16) {
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const speed = 0.9 + Math.random() * 2.4;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.9,
+                        r: 3 + Math.random() * 5.5,
+                        alpha: 1,
+                        isLeaf: Math.random() > 0.5,
+                        rotation: Math.random() * Math.PI * 2,
+                    });
+                }
+            }
+
+            // 依容器尺寸更新 Canvas 解析度
+            function resizeCanvas() {
+                try {
+                    const rect = canvas.getBoundingClientRect();
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = Math.max(rect.width, 320);
+                    height = Math.max(rect.height, 180);
+                    canvas.width = Math.round(width * dpr);
+                    canvas.height = Math.round(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                } catch (err) {
+                    console.error('Canvas 尺寸調整失敗：', err);
+                }
+            }
+
+            // 圓角矩形輔助函式
+            function roundRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            // 繪製品牌宣傳海報
+            function drawScene(now) {
+                try {
+                    const elapsed = (now - startTime) / 1000;
+
+                    // 森林綠至鼠尾草綠漸層背景
+                    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+                    bgGrad.addColorStop(0, '#1B4332');
+                    bgGrad.addColorStop(0.6, '#2D6A4F');
+                    bgGrad.addColorStop(1, '#40916C');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, width, height);
+
+                    // 琥珀光暈
+                    ctx.fillStyle = 'rgba(233, 196, 106, 0.16)';
+                    ctx.beginPath();
+                    ctx.arc(width * 0.78, height * 0.5, Math.min(width, height) * 0.36, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // 左側宣傳文案
+                    const padX = Math.max(20, width * 0.06);
+                    ctx.fillStyle = '#E9C46A';
+                    ctx.font = `700 ${Math.max(12, Math.round(width * 0.022))}px "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText('0 精製糖・低於 120 kcal・高纖配料', padX, height * 0.18);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = `900 ${Math.max(22, Math.round(width * 0.048))}px "Noto Sans TC", sans-serif`;
+                    ctx.fillText('有營唔係罪', padX, height * 0.29);
+
+                    ctx.fillStyle = '#EFF5F0';
+                    ctx.font = `700 ${Math.max(14, Math.round(width * 0.026))}px "Noto Sans TC", sans-serif`;
+                    ctx.fillText('植萃輕盈果茶系列', padX, height * 0.46);
+
+                    ctx.fillStyle = 'rgba(239, 245, 240, 0.85)';
+                    ctx.font = `500 ${Math.max(11, Math.round(width * 0.019))}px "Noto Sans TC", sans-serif`;
+                    ctx.fillText('西柚四季春・燕麥抹茶拿鐵・蜂蜜檸檬奇亞籽烏龍', padX, height * 0.59);
+
+                    // 右側手搖飲品杯
+                    const cx = width * 0.76;
+                    const cupW = Math.min(width * 0.18, 150);
+                    const cupH = Math.min(height * 0.56, 210);
+                    const cupX = cx - cupW / 2;
+                    const cupY = height * 0.54 - cupH / 2 + Math.sin(elapsed * 2.2) * 5;
+
+                    // 吸管
+                    ctx.save();
+                    ctx.strokeStyle = '#E9C46A';
+                    ctx.lineWidth = Math.max(7, cupW * 0.075);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(cx + cupW * 0.16, cupY - 10);
+                    ctx.lineTo(cx + cupW * 0.42, cupY - cupH * 0.34);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // 杯身
+                    const liquidGrad = ctx.createLinearGradient(0, cupY, 0, cupY + cupH);
+                    liquidGrad.addColorStop(0, '#E9C46A');
+                    liquidGrad.addColorStop(0.45, '#74C69D');
+                    liquidGrad.addColorStop(1, '#1B4332');
+
+                    ctx.save();
+                    roundRect(cupX, cupY, cupW, cupH, 20);
+                    ctx.fillStyle = liquidGrad;
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#FAF8F5';
+                    ctx.stroke();
+
+                    // 奇亞籽與寒天點綴
+                    ctx.fillStyle = 'rgba(27, 67, 50, 0.55)';
+                    for (let i = 0; i < 16; i++) {
+                        const sx = cupX + 14 + ((i * 29) % Math.max(20, cupW - 28));
+                        const sy = cupY + cupH * 0.58 + ((i * 19 + Math.sin(elapsed * 2 + i) * 6) % (cupH * 0.33));
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // 標籤
+                    roundRect(cupX + 10, cupY + cupH * 0.35, cupW - 20, cupH * 0.26, 10);
+                    ctx.fillStyle = 'rgba(250, 248, 245, 0.95)';
+                    ctx.fill();
+
+                    ctx.fillStyle = '#1B4332';
+                    ctx.font = `900 ${Math.max(12, Math.round(cupW * 0.13))}px "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('有營唔係罪', cx, cupY + cupH * 0.48);
+                    ctx.restore();
+
+                    // 杯蓋
+                    roundRect(cupX - 6, cupY - 12, cupW + 12, 18, 9);
+                    ctx.fillStyle = '#FAF8F5';
+                    ctx.fill();
+
+                    // 更新並繪製互動粒子
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy -= 0.015;
+                        p.alpha -= 0.02;
+                        p.rotation += 0.06;
+
+                        if (p.alpha <= 0) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+
+                        if (p.isLeaf) {
+                            ctx.fillStyle = '#95D5B2';
+                            ctx.beginPath();
+                            ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.65, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            ctx.fillStyle = '#E9C46A';
+                            ctx.beginPath();
+                            ctx.arc(0, 0, p.r * 0.65, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    }
+
+                    requestAnimationFrame(drawScene);
+                } catch (err) {
+                    console.error('Canvas 繪製錯誤：', err);
+                }
+            }
+
+            // 點擊或觸控 Canvas 產生特效
+            function handlePointer(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+                spawnBurst(clientX - rect.left, clientY - rect.top, 18);
+            }
+
+            canvas.addEventListener('click', handlePointer);
+            canvas.addEventListener('touchstart', handlePointer, { passive: true });
+
+            replayBtn.addEventListener('click', function () {
+                startTime = performance.now();
+                particles = [];
+                spawnBurst(width * 0.76, height * 0.54, 24);
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            resizeCanvas();
+            spawnBurst(width * 0.76, height * 0.54, 16);
+            requestAnimationFrame(drawScene);
+        })();
+    </script>
+</body>
+</html>
